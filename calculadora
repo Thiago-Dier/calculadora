@@ -1,0 +1,39 @@
+if [ $# -ne 3 ]; then
+   echo "Uso: $0 valor1 valor2 operacao"
+   echo "Operacao valida: +, -, / e *"
+exit 1
+fi
+
+valor1=$1
+operacao=$2
+valor2=$3
+
+case "$operacao" in
+  "+")
+  resultado=$((valor1 + valor2))
+  echo "$1 + $3 = $resultado"
+  ;;
+
+  "-")
+  resultado=$((valor1 - valor2))
+  echo "$1 - $3 = $resultado"
+  ;;
+
+  "*")
+  resultado=$((valor1 * valor2))
+  echo "$1 * $3 = $resultado"
+  ;;
+
+  "/")
+     if [ "$valor2" -eq 0 ]; then
+        echo "Nao eh possivel dividir por zero"
+     else
+        resultado=$((valor1 / valor2))
+        echo "$1 / $3 = $resultado"
+  fi
+  ;;
+
+  *)
+  echo "Operacao invalida"
+  ;;
+esac
